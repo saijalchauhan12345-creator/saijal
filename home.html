@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McDonald's Clone</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+body {
+scroll-behavior: smooth;
+transition: 0.3s;
+}
+
+.hero {
+background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1550547660-d9450f859349');
+background-size: cover;
+background-position: center;
+height: 90vh;
+color: white;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+}
+
+.card:hover {
+transform: scale(1.05);
+transition: 0.3s;
+}
+
+.dark-mode {
+background: #121212;
+color: white;
+}
+
+.dark-mode .navbar {
+background: black !important;
+}
+
+.dark-mode .card {
+background: #1e1e1e;
+color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-warning fixed-top">
+<div class="container">
+
+<a class="navbar-brand d-flex align-items-center" href="#">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/McDonald%27s_logo.svg"
+height="45" class="me-2">
+<span class="fw-bold text-danger">McDonald's</span>
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+<li class="nav-item">
+<a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+<i class="bi bi-person"></i> Login
+</a>
+</li>
+
+<li class="nav-item d-none" id="userSection">
+<span class="nav-link text-danger fw-bold" id="welcomeUser"></span>
+</li>
+
+<li class="nav-item d-none" id="logoutSection">
+<button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+</li>
+
+<li class="nav-item">
+<button class="btn btn-dark btn-sm ms-2" onclick="toggleDarkMode()">🌙</button>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<div>
+<h1 class="display-4 fw-bold">Welcome to McDonald's</h1>
+<p class="lead">I'm Lovin' It 🍔</p>
+<a href="#menu" class="btn btn-danger btn-lg">Order Now</a>
+</div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-5">
+<div class="container text-center">
+<h2 class="mb-5 fw-bold">Our Popular Menu</h2>
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" class="card-img-top">
+<div class="card-body">
+<h5>Big Mac</h5>
+<p>$5.99</p>
+<button class="btn btn-warning w-100" onclick="addToCart()">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086" class="card-img-top">
+<div class="card-body">
+<h5>French Fries</h5>
+<p>$2.99</p>
+<button class="btn btn-warning w-100" onclick="addToCart()">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e" class="card-img-top">
+<div class="card-body">
+<h5>Chicken Burger</h5>
+<p>$4.49</p>
+<button class="btn btn-warning w-100" onclick="addToCart()">Add to Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5 bg-light">
+<div class="container text-center">
+<h2 class="fw-bold mb-4">About Us</h2>
+<p class="lead">
+Serving smiles since 1940. We focus on quality, fast service and happy customers worldwide.
+</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5">
+<div class="container">
+<h2 class="text-center fw-bold mb-4">Contact Us</h2>
+<div class="row justify-content-center">
+<div class="col-md-6">
+<form class="shadow p-4 bg-white rounded">
+<input type="text" class="form-control mb-3" placeholder="Your Name" required>
+<input type="email" class="form-control mb-3" placeholder="Your Email" required>
+<textarea class="form-control mb-3" rows="4" placeholder="Message" required></textarea>
+<button class="btn btn-danger w-100">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5>Login</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<form id="loginForm">
+<input type="email" id="loginEmail" class="form-control mb-3" placeholder="Email" required>
+<input type="password" id="loginPassword" class="form-control mb-3" placeholder="Password" required>
+<button class="btn btn-danger w-100">Login</button>
+</form>
+<p class="text-center mt-3">
+No account?
+<a href="#" data-bs-toggle="modal" data-bs-target="#signupModal" data-bs-dismiss="modal">Sign Up</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal fade" id="signupModal">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5>Sign Up</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<form id="signupForm">
+<input type="text" id="signupName" class="form-control mb-3" placeholder="Full Name" required>
+<input type="email" id="signupEmail" class="form-control mb-3" placeholder="Email" required>
+<input type="password" id="signupPassword" class="form-control mb-3" placeholder="Password" required>
+<button class="btn btn-danger w-100">Sign Up</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Dark Mode
+function toggleDarkMode(){
+document.body.classList.toggle("dark-mode");
+}
+
+// Cart
+function addToCart(){
+alert("Item Added to Cart 🛒");
+}
+
+// Signup
+signupForm.onsubmit = function(e){
+e.preventDefault();
+let user = {
+name: signupName.value,
+email: signupEmail.value,
+password: signupPassword.value
+};
+localStorage.setItem("user", JSON.stringify(user));
+alert("Account Created!");
+bootstrap.Modal.getInstance(signupModal).hide();
+}
+
+// Login
+loginForm.onsubmit = function(e){
+e.preventDefault();
+let storedUser = JSON.parse(localStorage.getItem("user"));
+if(storedUser && loginEmail.value === storedUser.email && loginPassword.value === storedUser.password){
+welcomeUser.innerText = "Hi, " + storedUser.name;
+userSection.classList.remove("d-none");
+logoutSection.classList.remove("d-none");
+bootstrap.Modal.getInstance(loginModal).hide();
+}else{
+alert("Invalid Login");
+}
+}
+
+// Logout
+function logout(){
+localStorage.removeItem("user");
+location.reload();
+}
+</script>
+
+</body>
+</html>
+
